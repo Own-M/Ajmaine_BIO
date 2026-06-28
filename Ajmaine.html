@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajmaine Aswad Mahir — Biodata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-green:#0F3D2E;
+    --ink-green-deep:#0A2B20;
+    --parchment:#F8F2E3;
+    --parchment-deep:#EFE4C8;
+    --gold:#B07F2C;
+    --gold-light:#D8B36A;
+    --maroon:#6E2A2A;
+    --ink:#2A2622;
+    --ink-soft:#5C5346;
+    --font-display:'Amiri','Noto Naskh Arabic',Georgia,serif;
+    --font-body:'Lora',Georgia,serif;
+    --font-label:'EB Garamond',Georgia,serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at top, #11402F 0%, var(--ink-green-deep) 55%) fixed;
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:760px;
+    margin:0 auto;
+    background:var(--parchment);
+    box-shadow:0 0 80px rgba(0,0,0,0.45);
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* ---------- NAV ---------- */
+  nav.toc{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(248,242,227,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 22px;
+    overflow-x:auto;
+    gap:14px;
+  }
+  nav.toc .links{display:flex;gap:18px;white-space:nowrap;}
+  nav.toc a{
+    font-family:var(--font-label);
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .25s, border-color .25s;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible{color:var(--maroon);border-color:var(--gold);}
+  .print-btn{
+    flex:0 0 auto;
+    font-family:var(--font-label);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--ink-green);
+    color:var(--parchment);
+    border:1px solid var(--ink-green);
+    padding:7px 14px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .25s;
+  }
+  .print-btn:hover{background:var(--ink-green-deep);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:54px 36px 42px;
+    text-align:center;
+    border:1px solid var(--gold);
+    margin:18px;
+  }
+  .corner{position:absolute;width:34px;height:34px;}
+  .corner svg{width:100%;height:100%;}
+  .corner-tl{top:-1px;left:-1px;}
+  .corner-tr{top:-1px;right:-1px;transform:scaleX(-1);}
+  .corner-bl{bottom:-1px;left:-1px;transform:scaleY(-1);}
+  .corner-br{bottom:-1px;right:-1px;transform:scale(-1,-1);}
+
+  .bismillah{
+    font-family:var(--font-label);
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 26px;
+  }
+
+
+  h1.name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(34px,6vw,46px);
+    color:var(--ink-green);
+    margin:0 0 10px;
+    letter-spacing:0.01em;
+  }
+  p.tagline{
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:16px;
+    margin:0 0 18px;
+  }
+  .hero-meta{
+    font-family:var(--font-label);
+    font-size:13.5px;
+    letter-spacing:0.08em;
+    color:var(--ink);
+  }
+  .hero-meta .dot{color:var(--gold);margin:0 8px;}
+
+  /* ---------- DIVIDER ---------- */
+  .divider{display:flex;align-items:center;gap:14px;margin:0 0 26px;}
+  .divider .line{flex:1;height:1px;background:linear-gradient(to right, transparent, var(--gold), transparent);}
+  .divider svg{width:20px;height:20px;flex:0 0 auto;}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{
+    padding:46px 38px;
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  section.block.visible{opacity:1;transform:none;}
+  section.block.alt{background:var(--parchment-deep);}
+
+  p.eyebrow{
+    font-family:var(--font-label);
+    font-size:13px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    text-align:center;
+    margin:0 0 6px;
+  }
+  h2.section-title{
+    font-family:var(--font-display);
+    text-align:center;
+    color:var(--ink-green);
+    font-size:26px;
+    font-weight:700;
+    margin:0 0 28px;
+  }
+
+  /* data grid */
+  .data-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 36px;
+  }
+  .data-row{
+    padding:13px 0;
+    border-bottom:1px solid rgba(176,127,44,0.35);
+  }
+  .data-row .label{
+    display:block;
+    font-family:var(--font-label);
+    font-size:11.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:3px;
+  }
+  .data-row .value{font-size:16px;color:var(--ink);}
+
+  /* timeline */
+  ul.timeline{list-style:none;margin:0;padding:0;max-width:560px;margin:0 auto;}
+  ul.timeline li{
+    position:relative;
+    padding:0 0 26px 30px;
+    border-left:1px solid var(--gold);
+  }
+  ul.timeline li:last-child{border-color:transparent;padding-bottom:0;}
+  ul.timeline li::before{
+    content:'';
+    position:absolute;
+    left:-5px;top:4px;
+    width:9px;height:9px;
+    background:var(--parchment);
+    border:2px solid var(--gold);
+    border-radius:50%;
+  }
+  ul.timeline .year{
+    font-family:var(--font-label);
+    font-size:12.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    display:block;
+    margin-bottom:3px;
+  }
+  ul.timeline .deg{font-size:17px;font-weight:600;color:var(--ink-green);display:block;}
+  ul.timeline .inst{font-size:15px;color:var(--ink-soft);}
+
+  /* family */
+  .family-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    max-width:620px;
+    margin:0 auto;
+  }
+  .family-card{text-align:center;padding:18px 10px;border-top:1px solid var(--gold);}
+  .family-card .rel{font-family:var(--font-label);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+  .family-card .fname{font-family:var(--font-display);font-size:19px;color:var(--ink-green);display:block;margin-bottom:6px;}
+  .family-card .fdesc{font-size:14.5px;color:var(--ink-soft);line-height:1.5;}
+  p.family-note{text-align:center;font-style:italic;color:var(--ink-soft);margin:28px 0 0;font-size:14.5px;}
+
+  /* faith */
+  .faith-text{max-width:600px;margin:0 auto 28px;font-size:16.5px;line-height:1.85;text-align:center;color:var(--ink);}
+  .faith-rows{max-width:560px;margin:0 auto 30px;}
+  .faith-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgba(176,127,44,0.35);font-size:15.5px;}
+  .faith-row .label{font-family:var(--font-label);letter-spacing:.06em;color:var(--ink-soft);}
+  .faith-row .value{color:var(--ink-green);font-weight:600;text-align:right;}
+  .scholars{text-align:center;}
+  .scholars .label{display:block;font-family:var(--font-label);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .scholars ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .scholars li{
+    font-size:14px;
+    padding:7px 16px;
+    border:1px solid var(--gold);
+    border-radius:30px;
+    color:var(--ink-green);
+    background:rgba(176,127,44,0.06);
+  }
+
+  /* Hifz journey quotation */
+  .journey-quote{
+    margin:12px 0 0;
+    padding:12px 16px;
+    border-left:3px solid var(--gold);
+    background:rgba(176,127,44,0.08);
+    color:var(--ink-soft);
+    font-size:14.5px;
+    font-style:italic;
+    line-height:1.7;
+  }
+
+  /* desired life partner */
+  .partner-copy{max-width:620px;margin:0 auto;}
+  .partner-copy p{
+    font-size:16px;
+    line-height:1.9;
+    color:var(--ink);
+    margin:0 0 20px;
+  }
+  .partner-copy p:last-child{margin-bottom:0;}
+  .partner-copy .partner-opening{
+    text-align:center;
+    font-size:16.5px;
+    color:var(--ink-green);
+    font-style:italic;
+    margin-bottom:28px;
+  }
+  .partner-copy .closing-prayer{
+    margin-top:28px;
+    padding:18px 20px;
+    border-top:1px solid var(--gold);
+    border-bottom:1px solid var(--gold);
+    color:var(--ink-green);
+    font-weight:600;
+    text-align:center;
+  }
+
+  /* about */
+  blockquote.about-text{
+    max-width:600px;
+    margin:0 auto;
+    font-size:17px;
+    line-height:1.95;
+    color:var(--ink);
+    position:relative;
+    padding:0 6px;
+  }
+  blockquote.about-text::first-letter{
+    font-family:var(--font-display);
+    font-size:58px;
+    color:var(--maroon);
+    float:left;
+    line-height:0.8;
+    margin:8px 8px 0 0;
+    font-weight:700;
+  }
+
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:40px 30px 50px;
+    background:var(--ink-green);
+    color:var(--parchment-deep);
+  }
+  footer .seal{width:46px;height:46px;margin:0 auto 18px;}
+  footer .seal svg{width:100%;height:100%;}
+  footer p{font-size:14px;line-height:1.85;max-width:480px;margin:0 auto;font-style:italic;color:var(--parchment-deep);opacity:.9;}
+
+  /* responsive */
+  @media (max-width:560px){
+    section.block{padding:36px 22px;}
+    header.hero{padding:42px 18px 30px;margin:12px;}
+    .data-grid{grid-template-columns:1fr;}
+    .family-grid{grid-template-columns:1fr;gap:14px;}
+    .faith-row{flex-direction:column;gap:4px;}
+    .faith-row .value{text-align:left;}
+    nav.toc .links{gap:12px;}
+    nav.toc a{font-size:11.5px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    section.block{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media print{
+    body{background:white;}
+    nav.toc{display:none;}
+    .page{box-shadow:none;max-width:100%;}
+    section.block{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="toc">
+    <div class="links">
+      <a href="#personal">Personal</a>
+      <a href="#education">Education</a>
+      <a href="#family">Family</a>
+      <a href="#faith">Faith</a>
+      <a href="#about">About</a>
+      <a href="#partner">Companion</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">Save / Print</button>
+  </nav>
+
+  <header class="hero">
+    <div class="corner corner-tl"><svg viewBox="0 0 34 34"><path d="M1 33 V9 Q1 1 9 1 H33" fill="none" stroke="var(--gold)" stroke-width="1.4"/><circle cx="9" cy="9" r="2.4" fill="var(--gold)"/></svg></div>
+    <div class="corner corner-tr"><svg viewBox="0 0 34 34"><path d="M1 33 V9 Q1 1 9 1 H33" fill="none" stroke="var(--gold)" stroke-width="1.4"/><circle cx="9" cy="9" r="2.4" fill="var(--gold)"/></svg></div>
+    <div class="corner corner-bl"><svg viewBox="0 0 34 34"><path d="M1 33 V9 Q1 1 9 1 H33" fill="none" stroke="var(--gold)" stroke-width="1.4"/><circle cx="9" cy="9" r="2.4" fill="var(--gold)"/></svg></div>
+    <div class="corner corner-br"><svg viewBox="0 0 34 34"><path d="M1 33 V9 Q1 1 9 1 H33" fill="none" stroke="var(--gold)" stroke-width="1.4"/><circle cx="9" cy="9" r="2.4" fill="var(--gold)"/></svg></div>
+
+    <p class="bismillah">In the name of Allah, the Most Gracious, the Most Merciful</p>
+
+    <h1 class="name">Ajmaine Aswad Mahir</h1>
+    <p class="tagline">Seeking a righteous companion, in sincerity and trust in Allah</p>
+    <div class="hero-meta">
+      <span>Gazipur, Dhaka</span><span class="dot">✦</span><span>23 Years</span><span class="dot">✦</span><span>Unmarried</span>
+    </div>
+  </header>
+
+  <!-- PERSONAL -->
+  <section class="block" id="personal" data-reveal>
+    <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="var(--gold)"/></svg><span class="line"></span></div>
+    <p class="eyebrow">Personal Details</p>
+    <h2 class="section-title">At a Glance</h2>
+    <div class="data-grid">
+      <div class="data-row"><span class="label">Date of Birth</span><span class="value">19 May 2003</span></div>
+      <div class="data-row"><span class="label">Height</span><span class="value">5′ 11″</span></div>
+      <div class="data-row"><span class="label">Complexion</span><span class="value">Fair</span></div>
+      <div class="data-row"><span class="label">Blood Group</span><span class="value">B+</span></div>
+      <div class="data-row"><span class="label">Nationality</span><span class="value">Bangladeshi</span></div>
+      <div class="data-row"><span class="label">Marital Status</span><span class="value">Unmarried</span></div>
+      <div class="data-row"><span class="label">Mazhab</span><span class="value">Salafi (Ahle Hadis)</span></div>
+      <div class="data-row"><span class="label">Medium of Education</span><span class="value">General</span></div>
+      <div class="data-row" style="grid-column:1/-1;"><span class="label">Residence — Current &amp; Permanent</span><span class="value">Gazipur, Dhaka Division</span></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="block alt" id="education" data-reveal>
+    <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="var(--gold)"/></svg><span class="line"></span></div>
+    <p class="eyebrow">Academic Path</p>
+    <h2 class="section-title">Education</h2>
+    <ul class="timeline">
+      <li>
+        <span class="year">2020</span>
+        <span class="deg">Secondary School Certificate (SSC)</span>
+        <span class="inst">Safiddin Sarker Academy and College</span>
+      </li>
+      <li>
+        <span class="year">2022</span>
+        <span class="deg">Higher Secondary Certificate (HSC)</span>
+        <span class="inst">Milestone College</span>
+      </li>
+      <li>
+        <span class="year">Ongoing — 3rd Year</span>
+        <span class="deg">B.Sc. (Honours), Fisheries and Marine Science</span>
+        <span class="inst">Noakhali Science and Technology University</span>
+      </li>
+      <li>
+        <span class="year">Ongoing</span>
+        <span class="deg">Hifz</span>
+        <blockquote class="journey-quote">“I hope for a companion who will support and encourage me on this journey of Hifz, so that together we may grow closer to Allah.”</blockquote>
+      </li>
+      <li>
+        <span class="year">Ongoing</span>
+        <span class="deg">BA in Dawah and Islamic Studies</span>
+        <span class="inst">Islamic Online Madrasah (IOM) · Batch 2513 · Roll No. 25130110049</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- FAMILY -->
+  <section class="block" id="family" data-reveal>
+    <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="var(--gold)"/></svg><span class="line"></span></div>
+    <p class="eyebrow">Family</p>
+    <h2 class="section-title">The Household</h2>
+    <div class="family-grid">
+      <div class="family-card">
+        <span class="rel">Father</span>
+        <span class="fname">Estefazur Rahman</span>
+        <span class="fdesc">Manager, Biman Bangladesh Airlines<br>Shah Amanat International Airport</span>
+      </div>
+      <div class="family-card">
+        <span class="rel">Mother</span>
+        <span class="fname">Khaleda Abid</span>
+        <span class="fdesc">Homemaker</span>
+      </div>
+      <div class="family-card">
+        <span class="rel">Brother</span>
+        <span class="fname">Irfanur Rahman</span>
+        <span class="fdesc">RAJUK Uttara Model College →<br>IUT, B.Sc. in EEE<br>Unmarried · Residing in Dhaka</span>
+      </div>
+    </div>
+    <p class="family-note">Both parents are alive and in good health, Alhamdulillah.</p>
+  </section>
+
+  <!-- FAITH -->
+  <section class="block alt" id="faith" data-reveal>
+    <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="var(--gold)"/></svg><span class="line"></span></div>
+    <p class="eyebrow">Religious Life</p>
+    <h2 class="section-title">Faith &amp; Character</h2>
+    <p class="faith-text">All members of the family observe regular prayer. The women of the household observe purdah, mahram boundaries are carefully maintained, and zakat is paid according to the prescribed calculation.</p>
+    <div class="faith-rows">
+      <div class="faith-row"><span class="label">Mazhab</span><span class="value">Salafi (Ahle Hadis)</span></div>
+      <div class="faith-row"><span class="label">Worldview</span><span class="value">Shariah-centric framework of law and life</span></div>
+      <div class="faith-row"><span class="label">Religious Inclination</span><span class="value">Deeply devoted to dawah (inviting others to Islam)</span></div>
+    </div>
+    <div class="scholars">
+      <span class="label">Scholars Whose Teaching He Follows</span>
+      <ul>
+        <li>Shaykh Ahmadullah</li>
+        <li>Khandaker Abu Nasr Muhammad Abdullah Jahangir</li>
+        <li>Dr. Zakir Naik</li>
+        <li>Shaikh Harun Izhar Hafizahullah</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block about" id="about" data-reveal>
+    <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="var(--gold)"/></svg><span class="line"></span></div>
+    <p class="eyebrow">A Personal Word</p>
+    <h2 class="section-title">In His Own Words</h2>
+    <blockquote class="about-text">
+      I want to make Islam the pathway of life — not only for myself, but for everyone around me. People often take Islam as a mere religion, but Islam is not just a religion; it is a complete pathway of life that teaches us how to act at every stage of our lives. Islam means the peace acquired by submitting one's will to Allah, and I want to help others around me acquire that same peace. I don't follow any particular movement, shrine-culture, or sect — I simply try to follow Islam as laid out in the Qur'an and the authentic (sahih) hadith, since the Qur'an itself does not divide believers into sects; such labels only create division. Allah reminds us in Surah Ali 'Imran (3:64) to come to common terms, even with non-Muslims.
+      <br><br>
+      I also hold onto the teaching that an honest Muslim businessman will stand among the martyrs on the Day of Judgment, so I aspire to become an established entrepreneur — to earn that distinction, and to fulfil a dream of mine: helping people stand on their own feet, so they never have to extend a hand asking others for help.
+    </blockquote>
+  </section>
+
+  <!-- DESIRED LIFE PARTNER -->
+  <section class="block alt partner" id="partner" data-reveal>
+    <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="var(--gold)"/></svg><span class="line"></span></div>
+    <p class="eyebrow">Marriage Vision</p>
+    <h2 class="section-title">Qualities I Hope for in a Life Partner</h2>
+    <div class="partner-copy">
+      <p class="partner-opening">Alhamdulillah, I hope for a life partner who is not only a companion in this world, but who also dreams of being a companion in Jannah in the Hereafter.</p>
+      <p>The central aim of our married life will be to seek the pleasure of Allah and to build a God-conscious family guided by the light of the Qur'an and Sunnah.</p>
+      <p>I hope for a life partner who is mindful of Allah, modest, and of beautiful character; someone who sincerely strives to follow the Shariah and is careful to observe Shariah-compliant hijab. More than outward beauty, she should value faith, taqwa, character, and good conduct.</p>
+      <p>She should regularly recite the Qur'an and try to understand its meaning, maintain an interest in learning about Islam, and love reading the Qur'an, hadith, seerah, and other Islamic books. I hope that together we can create an environment in which we study Islam, discuss it, and put it into practice.</p>
+      <p>I seek a life partner with the mindset of a <strong>Rabbatul Bayt</strong>—someone who wishes to make the home a peaceful, blessed centre of faith and Islamic practice. She should also have the desire and readiness to raise future children in the light of the Qur'an, Sunnah, and noble character.</p>
+      <p>The foundation of our relationship should be taqwa, mutual respect, shura (consultation), trustworthiness, patience, forgiveness, responsibility, and encouraging one another toward Allah. We should be able to correct one another with gentle, sincere advice and walk together through ease and hardship while relying upon Allah.</p>
+      <p>I hope for a companion who gives the highest importance to success in the Hereafter alongside success in this world—someone who encourages me toward righteous deeds, just as I will encourage her. Our goal will be to build a family filled with the remembrance of Allah, knowledge, worship, love, and mercy.</p>
+      <p class="closing-prayer">Finally, my heartfelt prayer is that Allah grants me a life partner who is not only a companion on this journey of the world, but who, by Allah's mercy, becomes a reason for us to be companions in Jannah as well.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="seal"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="var(--gold-light)" stroke-width="1.2"/><path d="M24 4 L27 20 L44 24 L27 28 L24 44 L21 28 L4 24 L21 20 Z" fill="none" stroke="var(--gold-light)" stroke-width="1.1"/></svg></div>
+    <p>In the spirit of Surah Ar-Rum (30:21), which speaks of spouses as a source of tranquility and mutual mercy — may Allah make this search easy and bless its outcome.</p>
+  </footer>
+
+</div>
+
+<script>
+  const items = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('visible'));
+  }
+</script>
+
+</body>
+</html>
